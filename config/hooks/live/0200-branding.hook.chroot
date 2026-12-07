@@ -1,0 +1,19 @@
+#!/bin/sh
+# Ardoise OS - identité visuelle et nom du système.
+set -e
+
+# Nom affiché (on garde ID=debian pour la compatibilité des outils)
+if [ -f /etc/os-release ]; then
+    sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Ardoise OS 1.0 (base Debian 13)"/' /etc/os-release
+    grep -q '^VARIANT=' /etc/os-release || echo 'VARIANT="Ardoise OS"' >> /etc/os-release
+fi
+
+printf 'Ardoise OS 1.0 \\n \\l\n\n' > /etc/issue
+echo 'Ardoise OS 1.0' > /etc/issue.net
+
+# Fond d'écran : conversion du SVG en PNG 1366x768
+if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w 1366 -h 768 \
+        /usr/share/backgrounds/ardoise/ardoise.svg \
+        -o /usr/share/backgrounds/ardoise/ardoise.png
+fi

@@ -1,0 +1,4 @@
+# Ardoise OS - swap compressé en RAM (zram-tools)
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

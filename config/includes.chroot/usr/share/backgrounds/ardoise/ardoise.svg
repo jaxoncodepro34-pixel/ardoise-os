@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="768" viewBox="0 0 1366 768">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2430"/>
+      <stop offset="1" stop-color="#0d1218"/>
+    </linearGradient>
+    <linearGradient id="tuile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b7a99"/>
+      <stop offset="1" stop-color="#34495e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1366" height="768" fill="url(#fond)"/>
+  <g transform="translate(683 330)">
+    <path d="M-110 -70 L0 -130 L110 -70 L110 50 L0 110 L-110 50 Z" fill="url(#tuile)" stroke="#8fb0cf" stroke-width="4"/>
+    <path d="M-60 40 L0 -60 L60 40" fill="none" stroke="#e8f1f8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-34 4 L34 4" fill="none" stroke="#e8f1f8" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <text x="683" y="540" text-anchor="middle" font-family="sans-serif" font-size="54" font-weight="bold" fill="#e8f1f8" letter-spacing="6">ARDOISE OS</text>
+  <text x="683" y="585" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#8fb0cf" letter-spacing="3">léger · rapide · compatible .exe</text>
+</svg>

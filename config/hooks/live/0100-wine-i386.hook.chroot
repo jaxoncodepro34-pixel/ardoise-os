@@ -1,0 +1,9 @@
+#!/bin/sh
+# Ardoise OS - active l'architecture i386 et installe wine32
+# (nécessaire pour lancer les .exe 32 bits, encore très courants).
+set -e
+
+dpkg --add-architecture i386
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    wine32:i386 libwine:i386

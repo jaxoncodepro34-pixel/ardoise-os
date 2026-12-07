@@ -1,0 +1,5 @@
+# Ardoise OS - ordonnanceur d'E/S adapté au type de disque
+# Disque dur mécanique : bfq (meilleure réactivité)
+ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+# SSD / clé USB / eMMC : mq-deadline
+ACTION=="add|change", KERNEL=="sd[a-z]|mmcblk[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"

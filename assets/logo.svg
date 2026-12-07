@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="-130 -150 260 280">
+  <defs>
+    <linearGradient id="tuile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b7a99"/>
+      <stop offset="1" stop-color="#34495e"/>
+    </linearGradient>
+  </defs>
+  <path d="M-110 -70 L0 -130 L110 -70 L110 50 L0 110 L-110 50 Z" fill="url(#tuile)" stroke="#8fb0cf" stroke-width="4"/>
+  <path d="M-60 40 L0 -60 L60 40" fill="none" stroke="#e8f1f8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-34 4 L34 4" fill="none" stroke="#e8f1f8" stroke-width="14" stroke-linecap="round"/>
+</svg>

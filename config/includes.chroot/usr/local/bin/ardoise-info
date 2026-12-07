@@ -1,0 +1,21 @@
+#!/bin/sh
+# Ardoise OS - affiche l'état du système (RAM, zram, disque, navigateur, Wine).
+echo "== Ardoise OS - état du système =="
+echo
+echo "-- Mémoire --"
+free -h
+echo
+echo "-- Swap compressé (zram) --"
+swapon --show 2>/dev/null || true
+echo
+echo "-- Disque --"
+df -h / 2>/dev/null | tail -n +1
+echo
+echo "-- Accélération vidéo (VA-API) --"
+vainfo 2>/dev/null | head -n 5 || echo "vainfo indisponible"
+echo
+echo "-- Wine --"
+wine --version 2>/dev/null || echo "Wine non trouvé"
+echo
+echo "-- Batterie --"
+tlp-stat -b 2>/dev/null | head -n 15 || echo "tlp-stat indisponible (lance avec sudo)"

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Ardoise OS - services et réglages pour PC modeste.
+set -e
+
+# Services utiles
+for svc in zramswap earlyoom tlp thermald NetworkManager lightdm bluetooth; do
+    systemctl enable "$svc" 2>/dev/null || true
+done
+
+# Services inutiles sur un portable personnel
+for svc in ModemManager cups-browsed avahi-daemon; do
+    systemctl disable "$svc" 2>/dev/null || true
+done
+
+# Rendre les scripts d'aide exécutables
+chmod +x /usr/local/bin/ardoise-* 2>/dev/null || true
+
+# Raccourci "Installer Ardoise OS" sur le bureau du mode live
+mkdir -p /etc/skel/Desktop
+
+# Nettoyage pour alléger l'image
+apt-get clean
+rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*

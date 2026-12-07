@@ -1,0 +1,9 @@
+# Microcodes et firmwares (Wi-Fi Atheros ath10k, Realtek, Intel, etc.)
+intel-microcode
+amd64-microcode
+firmware-linux
+firmware-misc-nonfree
+firmware-atheros
+firmware-realtek
+firmware-iwlwifi
+firmware-brcm80211

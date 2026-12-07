@@ -1,0 +1,28 @@
+#!/bin/sh
+# Ardoise OS - configuration de live-build.
+# Utilisation : lb config   (puis lb build)
+set -e
+
+lb config noauto \
+    --distribution trixie \
+    --architectures amd64 \
+    --linux-flavours amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --parent-archive-areas "main contrib non-free non-free-firmware" \
+    --binary-images iso-hybrid \
+    --bootloaders "syslinux,grub-efi" \
+    --debian-installer none \
+    --memtest none \
+    --win32-loader false \
+    --apt-recommends false \
+    --security true \
+    --updates true \
+    --firmware-chroot true \
+    --firmware-binary true \
+    --chroot-squashfs-compression-type zstd \
+    --iso-application "Ardoise OS" \
+    --iso-publisher "Ardoise OS project" \
+    --iso-preparer "live-build" \
+    --iso-volume "ARDOISE_1_0" \
+    --bootappend-live "boot=live components quiet username=ardoise hostname=ardoise locales=fr_FR.UTF-8 keyboard-layouts=fr timezone=Europe/Paris persistence" \
+    "${@}"

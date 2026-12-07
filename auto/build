@@ -1,0 +1,5 @@
+#!/bin/sh
+# Ardoise OS - construction de l'ISO.
+set -e
+
+lb build noauto "${@}" 2>&1 | tee build.log

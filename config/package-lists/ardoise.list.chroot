@@ -1,0 +1,132 @@
+# ============================================================
+# Ardoise OS - liste des paquets (Debian 13 "trixie")
+# Les recommandations apt sont désactivées : tout ce qui est
+# nécessaire doit être listé ici. Si la construction échoue avec
+# "Unable to locate package X", retire simplement X de cette liste.
+# ============================================================
+
+# --- Bureau Xfce léger ---
+xfce4-session
+xfce4-panel
+xfce4-settings
+xfce4-appfinder
+xfce4-notifyd
+xfce4-power-manager
+xfce4-terminal
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-battery-plugin
+xfce4-xkb-plugin
+xfwm4
+xfdesktop4
+xfconf
+thunar
+thunar-volman
+thunar-archive-plugin
+file-roller
+mousepad
+ristretto
+atril
+exo-utils
+policykit-1-gnome
+dbus-x11
+xdg-user-dirs-gtk
+x11-xserver-utils
+xdg-utils
+
+# --- Écran de connexion et serveur graphique ---
+lightdm
+lightdm-gtk-greeter
+xserver-xorg-core
+xserver-xorg-input-libinput
+mesa-vulkan-drivers
+libgl1-mesa-dri
+intel-media-va-driver
+vainfo
+
+# --- Thème, icônes, polices ---
+greybird-gtk-theme
+papirus-icon-theme
+librsvg2-bin
+librsvg2-common
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-liberation
+fonts-dejavu-core
+
+# --- Son, réseau, Bluetooth ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+network-manager
+network-manager-gnome
+wpasupplicant
+bluez
+blueman
+
+# --- Disques et fichiers ---
+gvfs
+gvfs-backends
+gvfs-fuse
+udisks2
+ntfs-3g
+exfatprogs
+dosfstools
+gparted
+
+# --- Navigateur : Firefox ESR (bon compromis RAM / compatibilité) ---
+firefox-esr
+firefox-esr-l10n-fr
+
+# --- Applications ---
+mpv
+libreoffice-writer
+libreoffice-calc
+libreoffice-gtk3
+libreoffice-l10n-fr
+hunspell-fr
+
+# --- Fichiers .exe Windows (Wine ; wine32 est ajouté par un hook) ---
+wine
+wine64
+libwine
+fonts-wine
+winetricks
+cabextract
+zenity
+
+# --- Performances et batterie (PC modeste, disque dur mécanique) ---
+zram-tools
+earlyoom
+tlp
+thermald
+
+# --- Outils système ---
+sudo
+curl
+wget
+git
+nano
+htop
+unzip
+zip
+p7zip-full
+rsync
+bash-completion
+locales
+console-setup
+keyboard-configuration
+
+# --- Installateur graphique ---
+calamares
+calamares-settings-debian
+os-prober
+efibootmgr
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
