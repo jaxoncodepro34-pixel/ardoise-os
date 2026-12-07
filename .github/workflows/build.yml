@@ -1,0 +1,58 @@
+name: Construire Ardoise OS
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Installer les outils
+        run: |
+          apt-get update
+          apt-get install -y live-build git ca-certificates curl xz-utils
+
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Rétablir les permissions
+        run: |
+          chmod +x auto/config auto/build auto/clean build.sh
+          find config/hooks -type f -exec chmod +x {} +
+          find config/includes.chroot/usr/local/bin -type f -exec chmod +x {} +
+
+      - name: Configurer et construire
+        run: |
+          lb config
+          lb build
+
+      - name: Renommer et calculer l'empreinte
+        run: |
+          ISO="$(ls -1 ./*.iso | head -n 1)"
+          mv "$ISO" ardoise-os-1.0-amd64.iso
+          sha256sum ardoise-os-1.0-amd64.iso | tee ardoise-os-1.0-amd64.iso.sha256
+
+      - name: Archiver le journal de construction
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: Publier l'ISO (artefact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ardoise-os-iso
+          path: |
+            ardoise-os-1.0-amd64.iso
+            ardoise-os-1.0-amd64.iso.sha256
